@@ -330,6 +330,20 @@
   let metric = (schema: 2, theme: theme-name, page: page-num, slot: slot, count: count,
     column: number, size: low, fill: fill, density: if fill == 0 { "empty" } else if fill < 65 { "sparse" } else if fill >= 98 { "tight" } else { "normal" })
   [#metadata(metric)<ob-column>]
+  // Check only the selected size. Trial sizes can legitimately be too large.
+  let check-math(it, limit) = {
+    let natural = measure(it)
+    if natural.width > limit + 0.01pt {
+      // Inline expressions can wrap at operators. Fractions and matrices may not.
+      if it.block or measure(it, width: limit).height <= natural.height + 0.01pt {
+        panic("第 " + str(page-num) + " 页第 " + str(slot) + " 栏公式过宽 (" + repr(natural.width)
+          + " > " + repr(limit) + ")，请分行、分组或改用 wide / full。")
+      }
+    }
+    it
+  }
+  show math.equation.where(block: true): it => layout(area => check-math(it, area.width))
+  show math.equation.where(block: false): it => context check-math(it, w)
   styled(body, low, w)
 }
 

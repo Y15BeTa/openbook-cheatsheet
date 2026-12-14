@@ -72,6 +72,14 @@ sh skills/openbook-3col-aqua/scripts/build.sh demo color
 
 </details>
 
+## 公式怎么写？
+
+可以把含 LaTeX 公式的笔记直接交给助手。助手会把公式转写成 Typst 数学语法，例如 `\frac{a}{b}` 写成 `$frac(a, b)$`。手写 `.typ` 文件时直接用 Typst 语法，无需安装 LaTeX。[查看公式表示例](skills/openbook-3col-aqua/assets/guides.typ)
+
+## 欢迎反馈
+
+哪些地方帮你节省了翻找时间？哪些步骤用起来不顺手？欢迎在 [GitHub Issues](https://github.com/Y15BeTa/openbook-cheatsheet/issues) 分享使用体验、报告问题或提出想法，一起把这本速查册做得更好。遇到排版问题时，附一张隐去个人信息的局部截图就很有帮助。
+
 ## 关于作者
 
 我是 [Y15BeTa](https://github.com/Y15BeTa)，在香港城市大学读计算机科学硕士。准备英文开卷考试时，我希望凭一个熟悉的中文词就能找到考点，在同一栏里看到英文怎么写、哪些条件不能漏、原文在哪一页。OpenBook Aqua 就是按这个习惯设计的。

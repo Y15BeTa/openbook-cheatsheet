@@ -85,7 +85,7 @@ for th in $themes; do
   fi
   run_typst eval "$report" --in main.typ > "$out/metrics.json"
   run_typst eval "$report" --in main.typ --input layout-only=1 > "$out/layout.json"
-  run_typst compile main.typ "$out/sheet.pdf" 2> "$stage/log" || { cat "$stage/log" >&2; exit 1; }
+  run_typst compile --pdf-standard a-2u main.typ "$out/sheet.pdf" 2> "$stage/log" || { cat "$stage/log" >&2; exit 1; }
   if [ -s "$stage/log" ]; then cat "$stage/log" >&2; fail 'Resolve compiler diagnostics before publishing.'; fi
   if [ "${OPENBOOK_PNG:-1}" = 1 ]; then
     run_typst compile main.typ "$out/page-{p}.png" --ppi 180

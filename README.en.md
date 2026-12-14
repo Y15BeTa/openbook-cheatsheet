@@ -72,6 +72,14 @@ Open `demo/output/color/sheet.pdf` to see the [example booklet](skills/openbook-
 
 </details>
 
+## How do I write equations?
+
+You can give your assistant notes containing LaTeX. The assistant rewrites the equations in Typst math syntax, so `\frac{a}{b}` becomes `$frac(a, b)$`. When editing `.typ` files directly, use Typst syntax. No LaTeX installation is required. [See the formula sheet](skills/openbook-3col-aqua/assets/guides.typ).
+
+## Feedback
+
+What helped you find an answer faster? What got in the way? Share your experience, report a problem or suggest an improvement in [GitHub Issues](https://github.com/Y15BeTa/openbook-cheatsheet/issues). For layout problems, a cropped screenshot with personal details removed is especially helpful.
+
 ## About the author
 
 I’m [Y15BeTa](https://github.com/Y15BeTa), an MSc Computer Science student at City University of Hong Kong. When I study for an open-book exam, I want to start with a Chinese term I remember and find the English explanation, the conditions I might miss and the original slide number in the same column. I built OpenBook Aqua around that habit.

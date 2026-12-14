@@ -1,0 +1,42 @@
+name: Booklet compatibility
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      OPENBOOK_CJK: Noto Serif CJK SC
+      OPENBOOK_HEI: Noto Sans CJK SC
+      OPENBOOK_LATIN: Libertinus Serif
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Prepare Typst and fonts
+        run: python tests/ci_setup.py
+      - name: Package the committed skill
+        run: git -c core.autocrlf=false archive --format=zip --prefix=openbook-3col-aqua/ --output=openbook-3col-aqua.zip HEAD:skills/openbook-3col-aqua
+      - name: Verify files and build from the extracted ZIP
+        run: python -u tests/regression.py --archive openbook-3col-aqua.zip
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: matrix.os == 'ubuntu-24.04'
+        with:
+          name: tested-skill
+          path: openbook-3col-aqua.zip
+          if-no-files-found: error

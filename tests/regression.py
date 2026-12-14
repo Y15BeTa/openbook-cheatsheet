@@ -1,10 +1,12 @@
 """Run from anywhere with Python 3 and Typst. All writes go to a fresh temp directory."""
+import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 import tempfile
+import zipfile
 
 SKILL = Path(__file__).resolve().parents[1] / 'skills/openbook-3col-aqua'
 SCRIPT = SKILL / 'scripts'
@@ -66,6 +68,23 @@ def check(root):
         run(project, error=True)
         assert snapshot(output) == saved, invalid
     print('PASS 11 invalid inputs including second-theme failure and layout mismatch, prior output intact')
+    # Exercise a real unbreakable fraction, a narrow grid cell, and a predictable
+    # missing glyph without depending on which fonts the OS has installed.
+    numerator = ' + '.join(f'x_{i}' for i in range(1, 23))
+    for bad in [
+        f'$ frac({numerator}, n) $',
+        f'$frac({numerator}, n)$',
+        '#entry(en: [$ frac(x_1 + x_2 + x_3 + x_4 + x_5 + x_6 + x_7 + x_8 + x_9, n) $])',
+        '#text(font: "Libertinus Serif", fallback: false)[中]',
+    ]:
+        source(f'#sheet(side([Check], [], [{bad}], [Next column], []))')
+        run(project, 'mono', error=True)
+        assert snapshot(output) == saved and not (project/'.openbook-lock').exists(), bad
+    print('PASS display and inline overflow, narrow entry, missing glyph and rollback')
+    source(f'#sheet(side([Wrap], [], [${numerator}$], [$ frac(x_i, sum_(j=1)^n x_j) $], []))')
+    run(project, 'color')
+    assert metrics()[0]['fill'] > 0
+    saved = snapshot(output)
     source('#sheet(full([Title],[],[#metadata((custom: 1)) Sample]))')
     run(project, error=True, OPENBOOK_HEI='No such typeface 98327')
     assert snapshot(output) == saved
@@ -94,6 +113,14 @@ def check(root):
     assert data[-2]['codes'] == ['L2-S3']
     assert 9.5 < float(data[3]['size'].removesuffix('pt')) < 10.5 and data[3]['fill'] >= 99.9
     print('PASS intermediate font size, forward link and custom slide code')
+    main.write_bytes((SKILL/'assets/guides.typ').read_bytes())
+    run(project)
+    for theme in ('color', 'mono'):
+        rows = metrics(theme)
+        assert len(rows) == 12 and rows[-1]['page'] == 4
+        assert len({code for row in rows for code in row['codes']}) == 48
+    print('PASS all four guides in both themes, 48 unique targets')
+
     starter = root/'starter'
     run('--init', starter)
     run(starter, 'mono')
@@ -101,5 +128,24 @@ def check(root):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--archive', type=Path, help='Verify and test a packaged skill against this checkout')
+    archive = parser.parse_args().archive
     with tempfile.TemporaryDirectory() as folder:
-        check(Path(folder))
+        root = Path(folder)
+        if archive:
+            files = subprocess.check_output(['git', 'ls-files', '-z', '--', '.'], cwd=SKILL)
+            expected = {SKILL.name + '/' + name: SKILL/name for name in files.decode().split('\0') if name}
+            with zipfile.ZipFile(archive) as z:
+                members = [m for m in z.infolist() if not m.is_dir()]
+                assert len(members) == len(expected) and {m.filename for m in members} == expected.keys(), 'Archive file list differs from checkout'
+                for member in members:
+                    data = z.read(member)
+                    assert data == expected[member.filename].read_bytes(), member.filename
+                    dest = root/member.filename
+                    dest.parent.mkdir(exist_ok=True, parents=True)
+                    dest.write_bytes(data)
+            print('PASS archive matches checkout:', len(expected), 'files')
+            SKILL = root/SKILL.name
+            COMMAND[-1] = str(SKILL/'scripts'/Path(COMMAND[-1]).name)
+        check(root)

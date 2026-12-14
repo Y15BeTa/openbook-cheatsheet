@@ -28,4 +28,4 @@ OPENBOOK_PNG=0 sh scripts/build.sh demo color
 
 最后一条跳过逐页 PNG，保留 PDF 和检查记录。助手按选定版本显式传 `color` 或 `mono`。同时输出两版可传 `color mono`，直接使用脚本时省略主题参数也会生成两版。成功后查看 `output/<theme>/sheet.pdf`、`metrics.json`、`layout.json` 和可选的 `page-N.png`。当次请求全部通过后才换入新版本。独立项目也可以在项目内直接 `typst compile main.typ sheet.pdf` 预览，此命令不执行脚本检查。
 
-仓库内 `assets/example` 使用转发文件，可直接运行 `sh scripts/build.sh assets/example`。复制示例到别处请用 `--init demo example`，避免直接复制转发文件。旧项目迁移时比较本地修改，再同步 `assets/sheet.typ`。脚本需要配套的新模板。若系统异常中断后仍有 `.openbook-lock`，先检查是否仍在构建，并核对其中 `old-*` 的备份，避免误删。
+仓库内 `assets/example` 使用转发文件，可直接运行 `sh scripts/build.sh assets/example`。复制示例到别处请用 `--init demo example`，避免直接复制转发文件。旧项目迁移时比较本地修改，再同步 `assets/sheet.typ`。公式宽度检查依赖新版模板。脚本用 `--pdf-standard a-2u` 生成 PDF，遇到缺字或不符合此标准的资源会停止并保留旧成品。请根据编译提示补齐字形或调整资源后重新构建。若系统异常中断后仍有 `.openbook-lock`，先检查是否仍在构建，并核对其中 `old-*` 的备份，避免误删。

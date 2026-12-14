@@ -52,8 +52,11 @@ try {
             if ($LASTEXITCODE -ne 0) { throw 'Typst validation failed' }
             [IO.File]::WriteAllText("$out/$mode.json", [string]$result, $utf8)
         }
-        & $exe compile main.typ "$out/sheet.pdf" @options 2> "$stage/log"
-        if ($LASTEXITCODE -ne 0 -or (Get-Content -LiteralPath "$stage/log")) { throw 'Resolve Typst diagnostics before publishing' }
+        & $exe compile --pdf-standard a-2u main.typ "$out/sheet.pdf" @options 2> "$stage/log"
+        if ($LASTEXITCODE -ne 0 -or (Get-Content -LiteralPath "$stage/log")) {
+            Get-Content -LiteralPath "$stage/log" | Write-Warning
+            throw 'Resolve Typst diagnostics before publishing'
+        }
         if ($env:OPENBOOK_PNG -ne '0') {
             & $exe compile main.typ "$out/page-{p}.png" --ppi 180 @options
             if ($LASTEXITCODE -ne 0) { throw 'PNG generation failed' }
