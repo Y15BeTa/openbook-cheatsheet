@@ -4,12 +4,12 @@
 
 **Find the concept in Chinese. Write the answer in English.** OpenBook Aqua is an AI skill that turns a course’s worth of notes and practice questions into a printable A4 reference booklet for exams in English.
 
-- **Find an answer by topic code, glossary letter or question number.** Click the index in the PDF or follow the page and column references on paper.
-- **Read Chinese cues alongside complete English answers** to spot key conditions, see how to answer each part and find the original question.
-- **Cover the whole course in one booklet** by combining slides, tutorials, quizzes, assignments and past papers. Add formula sheets, diagrams, cases or annotated slides as needed.
-- **Fit several questions on one page** with three columns and aqua headings on landscape A4. Each column adjusts its own type size. Use two columns or the full page width for long equations and large figures.
-- **Add questions or combine booklets without a fixed page limit.** Cards stay intact across column and page breaks. Rebuilding updates the page and column references in the index.
-- **Generate two PDFs from one editable Typst source file.** The aqua edition highlights headings in color. The high-contrast monochrome edition uses lines to separate sections.
+- 🔍 **Find the exact column** — Search by topic code, A–Z glossary or question number. Click through in the PDF or follow page and column references on paper.
+- 🌐 **See how to answer in English** — Chinese cues flag key terms and pitfalls alongside a complete English answer for each part.
+- 📚 **Keep the whole course together** — Combine slides, tutorials, quizzes, assignments and past papers with formulas, diagrams and cases.
+- 🎨 **Scan several questions at a glance** — Aqua headings and adjustable type keep three columns readable on landscape A4. Large diagrams can span the page.
+- 📖 **Skip manual index updates** — Add questions or combine booklets without a page limit. Rebuilding refreshes page and column references.
+- 🖨️ **Print in color or black and white** — One editable Typst source generates both aqua and high-contrast monochrome PDFs in a single run.
 
 ## Sample pages
 
