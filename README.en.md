@@ -11,19 +11,25 @@
 - 📖 **Easy updates at any time** — Rebuild the index while keeping existing IDs, or make a separate insert for a printed booklet.
 - 🖨️ **Choose a print style** — Use aqua for screens and color printing. For black-and-white printers, the high-contrast edition keeps light headings from fading into the page.
 
-## Sample pages
+## How long is the wait for coffee? 18 questions on one A4 page
 
-I adapted these six questions from my CS5187 *Vision and Image* revision notes. The left column covers NMS and LoG, the middle works through Harris corner detection and SIFT matching, and the right shows calculations for a gray-level co-occurrence matrix and RANSAC sampling.
+Five customers waited 4, 2, 18, 3 and 3 minutes. In **Q13 and Q14** at the top right, does a wait of exactly four minutes count? *At most* includes it (**80%**). *Less than* excludes it (**60%**). Find the question by its Chinese heading, check the highlighted waits and read the sample answer in English.
 
-[![Six CS5187 questions on one A4 page, with Chinese cues, English answers and worked calculations](docs/preview.webp)](docs/vision-color.pdf)
+**Aqua for screens and color printing** · [Open PDF](docs/coffee-color.pdf)
 
-[Aqua PDF](docs/vision-color.pdf) · [Monochrome PDF](docs/vision-mono.pdf) · [Editable source](docs/vision.typ) · [Layout template](skills/openbook-3col-aqua/assets/sheet.typ)
+[![Aqua page with 18 questions on summary statistics, changes to the data and probability](docs/coffee-color.webp)](docs/coffee-color.pdf)
 
-Try the index in the 26-page FIFO / LRU practice booklet ([aqua](docs/fifo-lru-color.pdf) · [monochrome](docs/fifo-lru-mono.pdf)). Click `C1` to jump to the right column of page 3. Then compare `Q-01` and `Q-02` on page 4 to see why adding a frame can increase FIFO page faults.
+**Monochrome for printing and photocopying** · [Open PDF](docs/coffee-mono.pdf)
 
-**Four full-page examples** use the same fictional email dataset to demonstrate sample answers, formulas, diagram drawing and case analysis. Use any page on its own.
+[![The same 18 questions separated by black rules, with white numbers on black marking the waits that count](docs/coffee-mono.webp)](docs/coffee-mono.pdf)
 
-[Aqua PDF](docs/guides-color.pdf) · [Monochrome PDF](docs/guides-mono.pdf) · [Editable source](skills/openbook-3col-aqua/assets/guides.typ)
+Both editions use [the same fictional data and source file](docs/coffee.typ) and keep the questions in the same positions. Download the PDF and click `Q1` or `Q2` in the note under Q5 to revisit the mean or median calculation. [Layout template](skills/openbook-3col-aqua/assets/sheet.typ)
+
+### More examples
+
+- **Computer vision** · Six questions adapted from my CS5187 revision notes, including corner detection, feature matching and sampling. [Preview](docs/preview.webp) · [Aqua PDF](docs/vision-color.pdf) · [Monochrome PDF](docs/vision-mono.pdf) · [Source](docs/vision.typ)
+- **Multi-page navigation** · In the 26-page FIFO / LRU booklet, click `C1` in the index to reach the right column of page 3, then compare `Q-01` and `Q-02` on page 4. [Aqua PDF](docs/fifo-lru-color.pdf) · [Monochrome PDF](docs/fifo-lru-mono.pdf)
+- **Four study guides** · Explore sample English answers, formulas, diagram drawing and cases using the same fictional email dataset. [Aqua PDF](docs/guides-color.pdf) · [Monochrome PDF](docs/guides-mono.pdf) · [Source](skills/openbook-3col-aqua/assets/guides.typ)
 
 ## Quick start
 

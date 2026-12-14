@@ -11,19 +11,25 @@
 - 📖 **随时补充，方便维护**｜重排时保留原编号，自动更新目录。已经打印的册子可以单独做补页。
 - 🖨️ **水色优美，黑白清晰**｜屏幕阅读或彩印选水色版。黑白打印建议选高对比黑白版，避免浅色标题印出来太淡，翻查更清楚。
 
-## 整页样张
+## 一面 A4，18 道题 · 买杯咖啡要等多久？
 
-这页改编自我的 CS5187《Vision and Image》复习笔记。一面 A4 排下六道题，从左到右依次是 NMS 与 LoG、Harris 角点判定与 SIFT 匹配、灰度共生矩阵与 RANSAC 采样计算。
+五位顾客分别等了 4、2、18、3、3 分钟。看右上角的 **Q13 和 Q14**，刚好等了 4 分钟的人算不算？*At most* 算，答案是 **80%**。*Less than* 不算，答案变成 **60%**。用中文标题找题，深色格标出计入的人，下面就是英文作答示例。
 
-[![CS5187 习题速查页，三栏各两题，包含中文提示、英文解答和计算步骤](docs/preview.webp)](docs/vision-color.pdf)
+**水色版 · 屏幕阅读与彩印**　[打开 PDF](docs/coffee-color.pdf)
 
-[水色 PDF](docs/vision-color.pdf) · [黑白 PDF](docs/vision-mono.pdf) · [样张源码](docs/vision.typ) · [排版模板](skills/openbook-3col-aqua/assets/sheet.typ)
+[![水色版一页 18 题，左侧计算平均数和中位数，中间分析数据变化，右侧辨析英文条件与概率](docs/coffee-color.webp)](docs/coffee-color.pdf)
 
-想试试多页检索，可以打开 26 页的 FIFO / LRU 练习册（[水色版](docs/fifo-lru-color.pdf) · [黑白版](docs/fifo-lru-mono.pdf)）。点击目录里的 `C1` 跳到第 3 页右栏，再对照第 4 页的 `Q-01` 和 `Q-02`，看看为什么增加页框反而可能让 FIFO 缺页更多。
+**黑白版 · 打印与复印**　[打开 PDF](docs/coffee-mono.pdf)
 
-**四种整页示例**用同一组自拟的邮件分类数据，依次展示英文答题、公式表、画图方法和案例分析。每页都可单独使用。
+[![黑白版保留相同的 18 道题，黑线分隔题目，黑底白字标出符合条件的等待时间](docs/coffee-mono.webp)](docs/coffee-mono.pdf)
 
-[水色 PDF](docs/guides-color.pdf) · [黑白 PDF](docs/guides-mono.pdf) · [可编辑源码](skills/openbook-3col-aqua/assets/guides.typ)
+两版来自[同一份自拟题源码](docs/coffee.typ)，题号和位置一致。下载 PDF 后，点击 Q5 提示里的 `Q1` 或 `Q2`，就能跳回平均数或中位数的计算步骤。 [排版模板](skills/openbook-3col-aqua/assets/sheet.typ)
+
+### 更多样张
+
+- **计算机视觉** · 改编自我的 CS5187 复习笔记，一页六道题，含角点判定、特征匹配和采样计算。[整页预览](docs/preview.webp) · [水色 PDF](docs/vision-color.pdf) · [黑白 PDF](docs/vision-mono.pdf) · [源码](docs/vision.typ)
+- **多页检索** · 打开 26 页 FIFO / LRU 练习册，点击目录里的 `C1` 跳到第 3 页右栏，再对照第 4 页的 `Q-01` 和 `Q-02`。[水色 PDF](docs/fifo-lru-color.pdf) · [黑白 PDF](docs/fifo-lru-mono.pdf)
+- **四种册目** · 用同一组邮件分类数据展示英文答题、公式表、画图方法和案例分析。[水色 PDF](docs/guides-color.pdf) · [黑白 PDF](docs/guides-mono.pdf) · [源码](skills/openbook-3col-aqua/assets/guides.typ)
 
 ## 快速上手
 
