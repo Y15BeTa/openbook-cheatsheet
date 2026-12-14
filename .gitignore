@@ -1,0 +1,18 @@
+# 构建产物（可重新生成）
+skills/*/assets/example/output/
+output/
+
+# macOS
+.DS_Store
+
+# 临时文件
+*.tmp
+*.bak
+
+# Temporary build and rollback area
+.openbook-lock/
+
+# Local projects and previews from the README
+/demo/
+/vision-color.pdf
+/vision-mono.pdf

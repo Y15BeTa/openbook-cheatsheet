@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180pt" height="92pt" viewBox="0 0 180 92">
+  <style>
+    .b { fill: #ffffff; stroke: #000000; stroke-width: 0.9; }
+    .t { font-family: Helvetica, Arial, sans-serif; font-size: 8.5px; fill: #000000; }
+    .s { font-family: Helvetica, Arial, sans-serif; font-size: 7px; fill: #333333; }
+    .l { stroke: #000000; stroke-width: 0.9; fill: none; marker-end: url(#a); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect x="59" y="5" width="119" height="75" rx="3" fill="none" stroke="#333333" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <rect class="b" x="6" y="26" width="46" height="26" rx="2"/>
+  <text class="t" x="29" y="42" text-anchor="middle">Client</text>
+  <rect class="b" x="66" y="12" width="48" height="24" rx="2"/>
+  <text class="t" x="90" y="27" text-anchor="middle">Gateway</text>
+  <rect class="b" x="66" y="52" width="48" height="24" rx="2"/>
+  <text class="t" x="90" y="67" text-anchor="middle">Policy</text>
+  <rect class="b" x="128" y="32" width="46" height="24" rx="2"/>
+  <text class="t" x="151" y="47" text-anchor="middle">Ledger</text>
+  <path class="l" d="M 52 36 C 58 30, 60 26, 66 24"/>
+  <path class="l" d="M 52 42 C 58 48, 60 58, 66 62"/>
+  <path class="l" d="M 114 26 C 122 30, 124 36, 128 40"/>
+  <path class="l" d="M 114 62 C 122 58, 124 50, 128 46"/>
+  <text class="s" x="118" y="89" text-anchor="middle">Trusted services</text>
+</svg>
