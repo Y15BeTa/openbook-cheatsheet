@@ -11,19 +11,21 @@
 - 📖 **Easy updates at any time** — Rebuild the index while keeping existing IDs, or make a separate insert for a printed booklet.
 - 🖨️ **Choose a print style** — Use aqua for screens and color printing. For black-and-white printers, the high-contrast edition keeps light headings from fading into the page.
 
-## How long is the wait for coffee? 18 questions on one A4 page
+## CS5187 exam review · Four worked problems on one A4 page
 
-Five customers waited 4, 2, 18, 3 and 3 minutes. In **Q13 and Q14** at the top right, does a wait of exactly four minutes count? *At most* includes it (**80%**). *Less than* excludes it (**60%**). Find the question by its Chinese heading, check the highlighted waits and read the sample answer in English.
+I picked four topics I remember from the December 2026 CS5187 *Vision and Image* final and split them into 15 short questions on **convolution, pooling, least-squares translation and Harris corner detection**. The practice questions, data and solutions were created for this example.
 
-**Aqua for screens and color printing** · [Open PDF](docs/coffee-color.pdf)
+Start with **P1** in the middle. The highlighted window contains 1, 2, 5 and 4. Max pooling gives **5** and average pooling gives **3**. Follow the shaded cells across the three grids to see where each result goes, then read the sample answer in English.
 
-[![Aqua page with 18 questions on summary statistics, changes to the data and probability](docs/coffee-color.webp)](docs/coffee-color.pdf)
+**Aqua for screens and color printing** · [Open PDF](docs/cs5187-color.pdf)
 
-**Monochrome for printing and photocopying** · [Open PDF](docs/coffee-mono.pdf)
+[![Aqua CS5187 page showing a flipped kernel, two pooling operations, a fitted translation and three types of image patches](docs/cs5187-color.webp)](docs/cs5187-color.pdf)
 
-[![The same 18 questions separated by black rules, with white numbers on black marking the waits that count](docs/coffee-mono.webp)](docs/coffee-mono.pdf)
+**Monochrome for printing and photocopying** · [Open PDF](docs/cs5187-mono.pdf)
 
-Both editions use [the same fictional data and source file](docs/coffee.typ) and keep the questions in the same positions. Download the PDF and click `Q1` or `Q2` in the note under Q5 to revisit the mean or median calculation. [Layout template](skills/openbook-3col-aqua/assets/sheet.typ)
+[![Monochrome CS5187 page with the same 15 questions and white numbers on black marking the selected windows](docs/cs5187-mono.webp)](docs/cs5187-mono.pdf)
+
+Download the PDF and click `C5` in the note under **P2** to jump to the output size formula in the left column. Both editions use the same [source file](docs/cs5187.typ) and [layout template](skills/openbook-3col-aqua/assets/sheet.typ).
 
 ### More examples
 
