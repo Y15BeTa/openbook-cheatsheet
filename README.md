@@ -4,12 +4,12 @@
 
 **中文找考点，英文写答案。** OpenBook Aqua 是为英文开卷考试设计的 AI Skill，帮你把一整门课的资料整理成方便翻查、可以直接打印的 A4 速查册。
 
-- 🔍 **查题精确到栏**｜按主题码、A–Z 词表或题号查找，PDF 点目录跳转，纸质版按页码和栏位翻查。
-- 🌐 **英文答题有示范**｜中文标出关键词和易错条件，英文按小问给出完整答案。
-- 📚 **整门课合成一册**｜汇总课件、习题、Quiz、作业和往年卷，还能加入公式表、图解和案例。
-- 🎨 **一页多题也好读**｜A4 横版三栏，水色标题分隔考点，字号逐栏调整，大图可通栏。
-- 📖 **补题不用手改目录**｜多册合订不限页数，重新生成后页码和栏位自动更新。
-- 🖨️ **彩色黑白一次出齐**｜同一份可编辑的 Typst 稿，同时生成水色版和高对比黑白版 PDF。
+- 🔍 **编号清楚，查题到栏**｜按主题码、题号或 A–Z 词表检索。PDF 可点目录跳转，纸质版可按页码和栏位翻查。
+- 📚 **按需选册，自由组合**｜知识点汇编、习题集、单词表、PPT 精读、英文答题句型、公式表、画图步骤和案例集。
+- 🗂️ **同一考点，集中查阅**｜把本地和在线的课件、习题、Quiz、作业与往年卷按考点归类，合并重复内容，保留原题号和出处。
+- 🎨 **三栏紧凑，题答相邻**｜A4 横版逐栏调整字号，尽量让题干和答案留在同一栏。超长题按小问续排。
+- 📖 **考前补题，旧册也能用**｜重排时保留原编号，自动更新目录。已经打印的册子可以单独做补页。
+- 🖨️ **按用途选版本**｜屏幕阅读或彩印选水色版，黑白打印选高对比版。同一份稿件随时可以换版。
 
 ## 整页样张
 
@@ -31,17 +31,17 @@
 npx skills add Y15BeTa/openbook-cheatsheet --skill openbook-3col-aqua --global
 ```
 
-也可以[下载 Skill 压缩包](https://github.com/Y15BeTa/openbook-cheatsheet/releases/latest/download/openbook-3col-aqua.zip)，解压后把整个 `openbook-3col-aqua` 文件夹放进助手的 `skills` 目录。
+手动安装时，[下载仓库](https://github.com/Y15BeTa/openbook-cheatsheet/archive/refs/heads/main.zip)并解压，把 `skills/openbook-3col-aqua` 整个文件夹复制到助手的 `skills` 目录。
 
 生成 PDF 需要安装 [Typst CLI](https://github.com/typst/typst/releases)。模板默认使用 Songti SC、Heiti SC 和 Times New Roman，缺少这些字体时可按[字体配置指南](skills/openbook-3col-aqua/references/setup.md)换成本机字体。
 
 ### 2. 让助手整理课程资料
 
-把课件和习题放进同一个文件夹，用 AI 助手打开它。把下面的文件名和考试要求换成自己的，就可以直接发送。
+用 AI 助手打开课程文件夹，按需附上课程链接。助手会先清点 PPT、Tutorial、Quiz、作业和往年卷，再按考点整理。在线资料需要助手有访问权限。
 
-> 用 openbook-3col-aqua 整理 Lecture 3 和 Tutorial 2。考试允许带多页纸质资料，要求英文作答。请做一份带目录的知识点和习题合订册，保留讲义页码、原题号和小问。用中文标出检索词和易错条件，用英文逐问作答。没有官方解答的题请标明「自拟答案」。生成水色和黑白两套 PDF，并列出缺少材料的题目。
+> 用 openbook-3col-aqua 整理 Lecture 3 和 Tutorial 2。考试允许带多页纸质资料，要求英文作答。请做一份带目录的知识点和习题合订册，保留讲义页码、原题号和小问。用中文标出检索词和易错条件，用英文逐问作答。没有官方解答的题请标明「自拟答案」。我用黑白打印机，只出黑白版 PDF，并列出缺少材料的题目。
 
-可以先做一册，也可以让助手在已有稿件里补题。更多组合见[册目菜单](skills/openbook-3col-aqua/references/modules.md)。
+选[册目](skills/openbook-3col-aqua/references/modules.md)时可以直接说「只要水色版」「只要黑白版」或「两版都要」。新项目没指定时先出水色版。已有稿件可以直接说「沿用原编号，补上 Quiz 3」或「保留已印的册子，只做补页」。
 
 <details>
 <summary>不用 AI 助手，直接在本地排版示例</summary>
@@ -52,17 +52,17 @@ npx skills add Y15BeTa/openbook-cheatsheet --skill openbook-3col-aqua --global
 
 ```sh
 sh skills/openbook-3col-aqua/scripts/build.sh --init demo example
-sh skills/openbook-3col-aqua/scripts/build.sh demo
+sh skills/openbook-3col-aqua/scripts/build.sh demo color
 ```
 
 **Windows PowerShell**
 
 ```powershell
 .\skills\openbook-3col-aqua\scripts\build.cmd --init demo example
-.\skills\openbook-3col-aqua\scripts\build.cmd demo
+.\skills\openbook-3col-aqua\scripts\build.cmd demo color
 ```
 
-打开 `demo/output/color/sheet.pdf` 或 `demo/output/mono/sheet.pdf` 查看[组合示例](skills/openbook-3col-aqua/assets/example/main.typ)。修改 `demo/main.typ` 后，只需再运行第二条命令。调整目录、栏宽和分页请参考[排版指南](skills/openbook-3col-aqua/references/spec.md)。
+打开 `demo/output/color/sheet.pdf` 查看[组合示例](skills/openbook-3col-aqua/assets/example/main.typ)。修改 `demo/main.typ` 后，只需再运行第二条命令。把 `color` 换成 `mono` 可单独生成 `demo/output/mono/sheet.pdf`，两版都要时用 `color mono`。调整目录、栏宽和分页请参考[排版指南](skills/openbook-3col-aqua/references/spec.md)。
 
 </details>
 

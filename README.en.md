@@ -4,12 +4,12 @@
 
 **Find the concept in Chinese. Write the answer in English.** OpenBook Aqua is an AI skill that turns a course’s worth of notes and practice questions into a printable A4 reference booklet for exams in English.
 
-- 🔍 **Find the exact column** — Search by topic code, A–Z glossary or question number. Click through in the PDF or follow page and column references on paper.
-- 🌐 **See how to answer in English** — Chinese cues flag key terms and pitfalls alongside a complete English answer for each part.
-- 📚 **Keep the whole course together** — Combine slides, tutorials, quizzes, assignments and past papers with formulas, diagrams and cases.
-- 🎨 **Scan several questions at a glance** — Aqua headings and adjustable type keep three columns readable on landscape A4. Large diagrams can span the page.
-- 📖 **Skip manual index updates** — Add questions or combine booklets without a page limit. Rebuilding refreshes page and column references.
-- 🖨️ **Print in color or black and white** — One editable Typst source generates both aqua and high-contrast monochrome PDFs in a single run.
+- 🔍 **Find the page and column** — Look up a topic code, question number or A–Z entry. Click the PDF index or follow the printed page and column references.
+- 📚 **Choose what to include** — Mix concept notes, worked questions, vocabulary, annotated slides, English answer patterns, formula sheets, drawing guides and cases.
+- 🗂️ **Bring your sources together** — Your assistant groups local files and accessible course links by topic, combines duplicates and keeps question numbers and sources.
+- 🎨 **Keep questions and answers together** — Three columns on landscape A4 adjust type size independently. Cards move as a unit. Extra-long questions can continue by subpart.
+- 📖 **Update notes without reprinting everything** — Rebuild the index while keeping existing IDs, or make a separate insert for a printed booklet.
+- 🖨️ **Choose a print style** — Use aqua for screens and color printing or high-contrast monochrome for black-and-white printing. Switch editions from the same source.
 
 ## Sample pages
 
@@ -31,17 +31,17 @@ If you have Node.js, run this command in a terminal and select your AI assistant
 npx skills add Y15BeTa/openbook-cheatsheet --skill openbook-3col-aqua --global
 ```
 
-For manual installation, [download the skill ZIP](https://github.com/Y15BeTa/openbook-cheatsheet/releases/latest/download/openbook-3col-aqua.zip), extract it and copy the entire `openbook-3col-aqua` folder into your assistant’s `skills` directory.
+For manual installation, [download the repository](https://github.com/Y15BeTa/openbook-cheatsheet/archive/refs/heads/main.zip), extract it and copy the entire `skills/openbook-3col-aqua` folder into your assistant’s `skills` directory.
 
 To generate PDFs, install the [Typst CLI](https://github.com/typst/typst/releases). The template uses Songti SC, Heiti SC and Times New Roman by default. Follow the [font setup guide](skills/openbook-3col-aqua/references/setup.md) to use fonts available on your computer.
 
 ### 2. Give your assistant the course materials
 
-Put your slides and exercises in a folder and open it in your assistant. Adapt the file names and exam rules in this prompt.
+Open your course folder in your assistant and include any course links it can access. The assistant inventories the slides, tutorials, quizzes, assignments and past papers before grouping them by topic.
 
-> Use openbook-3col-aqua to organize Lecture 3 and Tutorial 2. My exam allows multiple printed pages and requires answers in English. Combine a concept guide and worked questions in one indexed booklet. Keep slide references, question numbers and subparts. Use Chinese for keywords and common pitfalls. Answer each part in English. Label any solution you write without an official answer as “proposed solution.” Generate aqua and monochrome PDFs and list any questions with missing source material.
+> Use openbook-3col-aqua to organize Lecture 3 and Tutorial 2. My exam allows multiple printed pages and requires answers in English. Combine a concept guide and worked questions in one indexed booklet. Keep slide references, question numbers and subparts. Use Chinese for keywords and common pitfalls. Answer each part in English. Label any solution you write without an official answer as “proposed solution.” I print in black and white. Generate only the monochrome PDF and list questions with missing source material.
 
-Start with one booklet or ask the assistant to add questions to your existing notes. See the [booklet guide](skills/openbook-3col-aqua/references/modules.md) for more options.
+When choosing [booklet sections](skills/openbook-3col-aqua/references/modules.md), ask for aqua, monochrome or both. New projects default to aqua. For existing notes, try “Add Quiz 3 and keep the original question numbers” or “I’ve already printed the booklet. Make a separate insert.”
 
 <details>
 <summary>Build the example locally without an AI assistant</summary>
@@ -52,17 +52,17 @@ After setting up Typst and fonts, [download the repository](https://github.com/Y
 
 ```sh
 sh skills/openbook-3col-aqua/scripts/build.sh --init demo example
-sh skills/openbook-3col-aqua/scripts/build.sh demo
+sh skills/openbook-3col-aqua/scripts/build.sh demo color
 ```
 
 **Windows PowerShell**
 
 ```powershell
 .\skills\openbook-3col-aqua\scripts\build.cmd --init demo example
-.\skills\openbook-3col-aqua\scripts\build.cmd demo
+.\skills\openbook-3col-aqua\scripts\build.cmd demo color
 ```
 
-Open `demo/output/color/sheet.pdf` or `demo/output/mono/sheet.pdf` to see the [example booklet](skills/openbook-3col-aqua/assets/example/main.typ). Edit `demo/main.typ` and rerun the second command. See the [layout guide](skills/openbook-3col-aqua/references/spec.md) to customize the index, column widths and page breaks.
+Open `demo/output/color/sheet.pdf` to see the [example booklet](skills/openbook-3col-aqua/assets/example/main.typ). Edit `demo/main.typ` and rerun the second command. Replace `color` with `mono` for `demo/output/mono/sheet.pdf` or use `color mono` for both editions. See the [layout guide](skills/openbook-3col-aqua/references/spec.md) to customize the index, column widths and page breaks.
 
 </details>
 

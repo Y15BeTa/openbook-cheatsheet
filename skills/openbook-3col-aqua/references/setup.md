@@ -21,11 +21,11 @@ PowerShell 环境变量写作 `$env:OPENBOOK_CJK = 'Noto Serif CJK SC'`。Typst 
 ```sh
 sh scripts/build.sh --init notes
 sh scripts/build.sh --init demo example
-sh scripts/build.sh notes
+sh scripts/build.sh notes color
 sh scripts/build.sh demo mono
 OPENBOOK_PNG=0 sh scripts/build.sh demo color
 ```
 
-最后一条跳过逐页 PNG，保留 PDF 和检查记录。默认双主题。成功后查看 `output/<theme>/sheet.pdf`、`metrics.json`、`layout.json` 和可选的 `page-N.png`。当次请求全部通过后才换入新版本。独立项目也可以在项目内直接 `typst compile main.typ sheet.pdf` 预览，此命令不执行脚本检查。
+最后一条跳过逐页 PNG，保留 PDF 和检查记录。助手按选定版本显式传 `color` 或 `mono`。同时输出两版可传 `color mono`，直接使用脚本时省略主题参数也会生成两版。成功后查看 `output/<theme>/sheet.pdf`、`metrics.json`、`layout.json` 和可选的 `page-N.png`。当次请求全部通过后才换入新版本。独立项目也可以在项目内直接 `typst compile main.typ sheet.pdf` 预览，此命令不执行脚本检查。
 
 仓库内 `assets/example` 使用转发文件，可直接运行 `sh scripts/build.sh assets/example`。复制示例到别处请用 `--init demo example`，避免直接复制转发文件。旧项目迁移时比较本地修改，再同步 `assets/sheet.typ`。脚本需要配套的新模板。若系统异常中断后仍有 `.openbook-lock`，先检查是否仍在构建，并核对其中 `old-*` 的备份，避免误删。
