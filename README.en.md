@@ -1,86 +1,71 @@
-# OpenBook Aqua
+# OpenBook Aqua · A reference guide for open-book exams
 
 [简体中文](README.md) · English
 
-**Find the concept in Chinese. Write the answer in English.** `openbook-3col-aqua` is an Agent Skill for students taking open-book exams in English. It guides an AI assistant through organizing slides, tutorials, quizzes, assignments and past papers into editable Typst notes. One build produces two A4 landscape booklets, one in aqua and one in high-contrast black and white.
+**Find the concept in Chinese. Write the answer in English.** OpenBook Aqua is an AI skill that turns a course’s worth of notes and practice questions into a printable A4 reference booklet for exams in English.
 
-[![One full A4 page adapted from CS5187 revision notes, with six questions on edges, features, texture and model fitting.](docs/preview.webp)](docs/vision-color.pdf)
+- **Find an answer by topic code, glossary letter or question number.** Click the index in the PDF or follow the page and column references on paper.
+- **Read Chinese cues alongside complete English answers** to spot key conditions, see how to answer each part and find the original question.
+- **Cover the whole course in one booklet** by combining slides, tutorials, quizzes, assignments and past papers. Add formula sheets, diagrams, cases or annotated slides as needed.
+- **Fit several questions on one page** with three columns and aqua headings on landscape A4. Each column adjusts its own type size. Use two columns or the full page width for long equations and large figures.
+- **Add questions or combine booklets without a fixed page limit.** Cards stay intact across column and page breaks. Rebuilding updates the page and column references in the index.
+- **Generate two PDFs from one editable Typst source file.** The aqua edition highlights headings in color. The high-contrast monochrome edition uses lines to separate sections.
 
-[Full page in aqua](docs/vision-color.pdf) · [Black and white](docs/vision-mono.pdf) · [Editable page source](docs/vision.typ) · [Layout template](skills/openbook-3col-aqua/assets/sheet.typ)
+## Sample pages
 
-**Six questions on one side of A4.** I adapted this page from my CS5187 Vision and Image revision notes. The left column covers non-maximum suppression and LoG. The middle column works through a corner test and SIFT matching. The right column shows a co-occurrence matrix and a RANSAC calculation. The exercise IDs follow my notes. These are rewritten study questions with my own explanations.
+I adapted these six questions from my CS5187 *Vision and Image* revision notes. The left column covers NMS and LoG, the middle works through Harris corner detection and SIFT matching, and the right shows calculations for a gray-level co-occurrence matrix and RANSAC sampling.
 
-**Try the index** in the 26-page page replacement booklet ([aqua PDF](docs/fifo-lru-color.pdf) · [monochrome PDF](docs/fifo-lru-mono.pdf)). Follow `C1` to the right column of page 3. Compare `Q-01` and `Q-02` on page 4 to see why adding a frame can increase FIFO page faults.
+[![Six CS5187 questions on one A4 page, with Chinese cues, English answers and worked calculations](docs/preview.webp)](docs/vision-color.pdf)
 
-## Who this is for
+[Aqua PDF](docs/vision-color.pdf) · [Monochrome PDF](docs/vision-mono.pdf) · [Editable source](docs/vision.typ) · [Layout template](skills/openbook-3col-aqua/assets/sheet.typ)
 
-I designed this for English-language master's courses in Hong Kong where students can bring several pages of notes. Check your exam's rules on page limits, paper size and printing. The template has no fixed page cap.
+Try the index in the 26-page FIFO / LRU practice booklet ([aqua](docs/fifo-lru-color.pdf) · [monochrome](docs/fifo-lru-mono.pdf)). Click `C1` to jump to the right column of page 3. Then compare `Q-01` and `Q-02` on page 4 to see why adding a frame can increase FIFO page faults.
 
-| What you remember | Where to look |
-| --- | --- |
-| A concept in Chinese | Find its topic code for the English definition, necessary conditions and a counterexample. |
-| A word in the question | Look up command verbs, qualifiers and technical terms in the A–Z glossary. |
-| A similar exercise | Follow the question ID to the prompt, answer, worked steps and source. |
-| A late addition to the syllabus | Edit the source and rebuild. The index updates its clickable links and printed page and column references. |
+## Quick start
 
-## Use an AI assistant
+### 1. Install the skill
 
-With Node.js and `npx` installed, use the [Skills CLI](https://github.com/vercel-labs/skills) to install the skill across projects.
+If you have Node.js, run this command in a terminal and select your AI assistant when prompted.
 
 ```sh
 npx skills add Y15BeTa/openbook-cheatsheet --skill openbook-3col-aqua --global
 ```
 
-For a manual install, download the [skill ZIP](https://github.com/Y15BeTa/openbook-cheatsheet/releases/latest/download/openbook-3col-aqua.zip) and extract it. Copy the entire [skill folder](skills/openbook-3col-aqua) into your client's skills directory. PDF generation also needs [Typst and fonts](skills/openbook-3col-aqua/references/setup.md). Keep private materials in a separate project outside this repository. Open that project in your assistant and try this prompt.
+For manual installation, [download the skill ZIP](https://github.com/Y15BeTa/openbook-cheatsheet/releases/latest/download/openbook-3col-aqua.zip), extract it and copy the entire `openbook-3col-aqua` folder into your assistant’s `skills` directory.
 
-> Use openbook-3col-aqua on Lecture 3 and Tutorial 2 in this folder. My exam allows multiple printed pages and requires answers in English. Make a concept guide and worked question cards. Keep slide references, question IDs and subparts. Use Chinese for lookup cues and pitfalls. Write complete English answers and label any inferred solutions. Build indexed aqua and monochrome PDFs and flag missing source material.
+To generate PDFs, install the [Typst CLI](https://github.com/typst/typst/releases). The template uses Songti SC, Heiti SC and Times New Roman by default. Follow the [font setup guide](skills/openbook-3col-aqua/references/setup.md) to use fonts available on your computer.
 
-You can request a single booklet or add to existing notes. The [booklet guide](skills/openbook-3col-aqua/references/modules.md) lists the options. The assistant reads the materials and drafts the notes. The build scripts typeset an existing Typst project.
+### 2. Give your assistant the course materials
 
-## Run the example without an assistant
+Put your slides and exercises in a folder and open it in your assistant. Adapt the file names and exam rules in this prompt.
 
-Install the [Typst CLI](https://github.com/typst/typst/releases). Check `typst --version` and `typst fonts`. The defaults are Songti SC, Heiti SC and Times New Roman. To select installed fonts, set `OPENBOOK_CJK`, `OPENBOOK_HEI` and `OPENBOOK_LATIN` as shown in [setup](skills/openbook-3col-aqua/references/setup.md). Building requires neither Node.js nor Python.
+> Use openbook-3col-aqua to organize Lecture 3 and Tutorial 2. My exam allows multiple printed pages and requires answers in English. Combine a concept guide and worked questions in one indexed booklet. Keep slide references, question numbers and subparts. Use Chinese for keywords and common pitfalls. Answer each part in English. Label any solution you write without an official answer as “proposed solution.” Generate aqua and monochrome PDFs and list any questions with missing source material.
 
-[Download the full repository](https://github.com/Y15BeTa/openbook-cheatsheet/archive/refs/heads/main.zip), extract it and run these commands from its root. Use a new directory for `demo`.
+Start with one booklet or ask the assistant to add questions to your existing notes. See the [booklet guide](skills/openbook-3col-aqua/references/modules.md) for more options.
+
+<details>
+<summary>Build the example locally without an AI assistant</summary>
+
+After setting up Typst and fonts, [download the repository](https://github.com/Y15BeTa/openbook-cheatsheet/archive/refs/heads/main.zip) and extract it. Run the commands for your system from the repository root. Choose a new directory name if `demo` already exists.
+
+**macOS / Linux**
 
 ```sh
 sh skills/openbook-3col-aqua/scripts/build.sh --init demo example
 sh skills/openbook-3col-aqua/scripts/build.sh demo
 ```
 
-On Windows, use PowerShell.
+**Windows PowerShell**
 
 ```powershell
 .\skills\openbook-3col-aqua\scripts\build.cmd --init demo example
 .\skills\openbook-3col-aqua\scripts\build.cmd demo
 ```
 
-Open `demo/output/color/sheet.pdf` or `demo/output/mono/sheet.pdf` to see the [six-page example](skills/openbook-3col-aqua/assets/example/main.typ). Edit an answer in `demo/main.typ` and rerun the second command. Each theme also includes PNG previews, column measurements in `metrics.json` and index positions in `layout.json`.
+Open `demo/output/color/sheet.pdf` or `demo/output/mono/sheet.pdf` to see the [example booklet](skills/openbook-3col-aqua/assets/example/main.typ). Edit `demo/main.typ` and rerun the second command. See the [layout guide](skills/openbook-3col-aqua/references/spec.md) to customize the index, column widths and page breaks.
 
-To rebuild the six-question page pictured above with the default fonts, run these commands from the repository root.
-
-```sh
-typst compile --root . docs/vision.typ vision-color.pdf
-typst compile --root . --input theme=mono docs/vision.typ vision-mono.pdf
-```
-
-| Goal | Change |
-| --- | --- |
-| Start small | Omit `example` during initialization and choose a fresh directory name. |
-| Build only the monochrome PDF | Append `mono` to the build command. Set `OPENBOOK_PNG=0` to skip PNG previews. |
-| Index a short booklet | Pass `toc: true` to `sheet`. By default the index appears when the body exceeds 12 pages and has index entries. |
-| Fit a large diagram or combine volumes | Use `wide` for two columns, `full` for one or `series` for multiple volumes. See the [layout guide](skills/openbook-3col-aqua/references/spec.md). |
-
-## Before printing
-
-`flow` moves whole blocks between columns and pages. `slides` places two slide cards per page. Each column fits independently within a default base size of 9.5–10.5 pt. Split an oversized block or give it a wider column. Builds check fonts, duplicate IDs, unresolved links and index placement across themes. Original images retain their colors unless you [supply monochrome variants](skills/openbook-3col-aqua/references/figures.md). Review long equations, image labels, answers and sources using the [checklist](skills/openbook-3col-aqua/references/verify.md).
-
-On macOS with Typst 0.15.1, we checked all 82 index links in each 26-page practice booklet and independently recalculated all 66 exercises. A separate test with 100 topics and 101 slide cards produced 72 pages per theme. Run `python3 tests/regression.py` from the repository root to test layout and failure handling. Native Windows builds and physical printing remain unverified.
+</details>
 
 ## About the author
 
-I'm [Y15BeTa](https://github.com/Y15BeTa), an MSc Computer Science student at City University of Hong Kong. I built this for the moment when I remember a concept in Chinese but need to explain it precisely in English. I want the wording, the condition I might miss and the original source within sight of one another. I'm sharing this personal project with students who study the same way.
-
-Thanks to [inscripoem's dense-cheatsheet](https://github.com/inscripoem/skills/tree/main/skills/dense-cheatsheet) for the ideas behind the Typst template, per-column binary search for font sizes and build checks. OpenBook Aqua focuses on bilingual lookup, multi-page booklets and two print themes.
-
-For layout problems, please open an issue with your operating system, Typst version, error message and a minimal synthetic example. Keep private slides and exam papers local.
+I’m [Y15BeTa](https://github.com/Y15BeTa), an MSc Computer Science student at City University of Hong Kong. When I study for an open-book exam, I want to start with a Chinese term I remember and find the English explanation, the conditions I might miss and the original slide number in the same column. I built OpenBook Aqua around that habit.
