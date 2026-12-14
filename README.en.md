@@ -4,18 +4,24 @@
 
 **Find the concept in Chinese. Write the answer in English.** OpenBook Aqua is an AI skill for students who are more comfortable studying in Chinese and take exams in English. It turns course materials into a printable A4 booklet, especially useful for open-book exams with no page limit.
 
-- 🔍 **Easy lookup** — Find a topic code, question number or A–Z entry. Click the PDF index or follow the printed page numbers.
+- 🔍 **Go from a term to a concept or a worked example** — Look up a word or topic to find both references. Each linked question takes you back to the explanation. Click the IDs in a combined PDF, or follow the booklet names and IDs in separate volumes.
 - 📚 **Choose what to include** — Mix concept notes, worked questions, vocabulary, annotated slides, sample English answers, formula sheets, drawing guides and cases.
 - 🗂️ **Bring sources together** — Group slides, tutorials, quizzes, assignments, past papers and other materials by topic. Keep the original question numbers and sources when removing duplicates.
 - 🎨 **Keep questions and answers together** — Three columns on landscape A4 adjust type size independently. Cards move as a unit. Extra-long questions can continue by subpart.
 - 📖 **Easy updates at any time** — Rebuild the index while keeping existing IDs, or make a separate insert for a printed booklet.
 - 🖨️ **Choose a print style** — Use aqua for screens and color printing. For black-and-white printers, the high-contrast edition keeps light headings from fading into the page.
 
-## CS5187 exam review · Four worked problems on one A4 page
+## CS5187 exam review · From a term to a worked example
 
 I picked four topics I remember from the December 2026 CS5187 *Vision and Image* final and split them into 15 short questions on **convolution, pooling, least-squares translation and Harris corner detection**. The practice questions, data and solutions were created for this example.
 
-Start with **P1** in the middle. The highlighted window contains 1, 2, 5 and 4. Max pooling gives **5** and average pooling gives **3**. Follow the shaded cells across the three grids to see where each result goes, then read the sample answer in English.
+**Try the linked booklet** · [Aqua PDF](docs/cs5187-book-color.pdf) · [Monochrome PDF](docs/cs5187-book-mono.pdf)
+
+Download the PDF and find **pooling (池化)** in the glossary on page 1. Click `K3` to compare max and average pooling, or `P1` to go straight to the worked example and its English answer. Click `K3` in the question heading to return to the explanation.
+
+[![The pooling entry links to concept K3 and example P1. The K3 link in the question leads back to the concept.](docs/cs5187-nav.webp)](docs/cs5187-book-color.pdf)
+
+### Practice page preview · 15 questions on one A4 sheet
 
 **Aqua for screens and color printing** · [Open PDF](docs/cs5187-color.pdf)
 
@@ -25,7 +31,7 @@ Start with **P1** in the middle. The highlighted window contains 1, 2, 5 and 4. 
 
 [![Monochrome CS5187 page with the same 15 questions and white numbers on black marking the selected windows](docs/cs5187-mono.webp)](docs/cs5187-mono.pdf)
 
-Download the PDF and click `C5` in the note under **P2** to jump to the output size formula in the left column. Both editions use the same [source file](docs/cs5187.typ) and [layout template](skills/openbook-3col-aqua/assets/sheet.typ).
+[Glossary and concepts](docs/cs5187-index.typ) · [Questions and booklet source](docs/cs5187.typ) · [Layout template](skills/openbook-3col-aqua/assets/sheet.typ)
 
 ### More examples
 
@@ -53,7 +59,7 @@ Open your course folder and give the assistant your school and course code. For 
 
 [Source notes](skills/openbook-3col-aqua/references/sources.md) distinguish the original question from the solution. For example, `T02 Q3(b)` identifies Tutorial 2, question 3(b). A proposed solution based on Lecture 3, slide 12 is labelled separately.
 
-> Use openbook-3col-aqua to organize Lecture 3 and Tutorial 2. My exam allows multiple printed pages and requires answers in English. Combine a concept guide and worked questions in one indexed booklet. Keep slide references, question numbers and subparts. Use Chinese for keywords and common pitfalls. Answer each part in English. Label any solution you write without an official answer as “proposed solution.” I print in black and white. Generate only the monochrome PDF and list questions with missing source material.
+> Use openbook-3col-aqua to organize Lecture 3 and Tutorial 2. My exam allows multiple printed pages and requires answers in English. Combine an A–Z glossary, concept notes and worked questions in one indexed PDF. Link key terms to the relevant concepts and examples, and link each example back to its concept. Keep slide references, question numbers and subparts. Use Chinese for keywords and common pitfalls. Answer each part in English. Label any solution you write without an official answer as “proposed solution.” I print in black and white. Generate only the monochrome PDF and list questions with missing source material.
 
 When choosing [booklet sections](skills/openbook-3col-aqua/references/modules.md), ask for aqua, monochrome or both. New projects default to aqua. For existing notes, try “Add Quiz 3 and keep the original question numbers” or “I’ve already printed the booklet. Make a separate insert.”
 

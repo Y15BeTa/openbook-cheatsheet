@@ -24,7 +24,8 @@ description: 为英文开卷考试整理或排版可打印的中英速查册。�
 - 按[内容规范](references/content.md)切分条目。题目要求几项就对应几项。题干出处与解答依据分别标注，区分教师原解、改写、外部参考和自拟答案。按[来源规范](references/sources.md)给出可回查的短标和来源表。涉及截图才读[图片规范](references/figures.md)。
 - 先看[运行环境](references/setup.md)。在本 skill 目录执行 `sh scripts/build.sh --init <新目录>`，需要完整演示则追加 `example`。只改项目副本。Windows 使用 `scripts\build.cmd`。
 - 从[最小稿](assets/starter.typ)或[组合示例](assets/example/main.typ)开始。优先 `flow` 自动分栏，手动定位用 `side`、`wide`、`full`，PPT 批量排版用 `slides`。参数、目录和示例见[版式与接口](references/spec.md)。
-- 为每个主题、题号、字母和幻灯片分配稳定且唯一的代码。用 `jump` 做正文互链。每题的题干、答案和解析优先放在同一个 `topic`，作为一个 `flow` 元素。超长题先试宽栏，再按小问拆分，详见[版式与接口](references/spec.md)。
+- 为每个主题、题号、字母和幻灯片分配稳定且唯一的代码。有对应内容时，从重点词和考点索引分别指向知识点与例题，知识点与例题双向指引。合订用 `jump`，分册写册名和编号。
+- 每题的题干、答案和解析优先放在同一个 `topic`，作为一个 `flow` 元素。超长题先试宽栏，再按小问拆分，详见[版式与接口](references/spec.md)。
 
 ## 构建与交付
 

@@ -61,7 +61,7 @@
       #entry(
         hint: [画图],
         en: [Draw the boundary, the component and the direction of control.],
-        zh: [箭头表示控制流，不是数据流。],
+        zh: [箭头表示控制流，不是数据流。例题 #jump("Q-02") · 词表 #jump("B")],
         flag: true,
       )
       #entry(
@@ -170,7 +170,7 @@
       #entry(
         hint: [题干],
         en: [Draw the trust boundary and state the role of each component.],
-        zh: [画边界、点组件、写职责。],
+        zh: [画边界、点组件、写职责。回看原理 #jump("B1")。],
       )
       #answer(numbered: false)[Keep the client outside the trust boundary. It sends requests to the gateway and the policy service. Inside the boundary, the gateway routes requests, the policy service checks permissions, and the ledger records the result.]
       #fig(read("figures/arch.svg", encoding: none), caption: [自绘示意图 · 虚线框内为可信区])
@@ -218,6 +218,7 @@
     #letter("B")
     #vocab([baseline], [基线，比较基准], pos: [n.], src: [讲义 p.18])
     #vocab([bound], [界限，上下限], pos: [n.], src: [题 p.5])
+    #vocab([boundary], [边界 · 原理 #jump("B1") · 例题 #jump("Q-02")], pos: [n.], src: [讲义 p.31])
     #letter("C")
     #vocab([concurrent], [并发的], pos: [adj.], src: [题 p.4])
     #vocab([constraint], [约束，限制条件], pos: [n.], src: [讲义 p.20])
