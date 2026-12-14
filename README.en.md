@@ -2,14 +2,14 @@
 
 [简体中文](README.md) · English
 
-**Find the concept in Chinese. Write the answer in English.** OpenBook Aqua is an AI skill that turns a course’s worth of notes and practice questions into a printable A4 reference booklet for exams in English.
+**Find the concept in Chinese. Write the answer in English.** OpenBook Aqua is an AI skill for students who are more comfortable studying in Chinese and take exams in English. It turns course materials into a printable A4 booklet, especially useful for open-book exams with no page limit.
 
-- 🔍 **Find the page and column** — Look up a topic code, question number or A–Z entry. Click the PDF index or follow the printed page and column references.
-- 📚 **Choose what to include** — Mix concept notes, worked questions, vocabulary, annotated slides, English answer patterns, formula sheets, drawing guides and cases.
-- 🗂️ **Bring your sources together** — Your assistant groups local files and accessible course links by topic, combines duplicates and keeps question numbers and sources.
+- 🔍 **Easy lookup** — Find a topic code, question number or A–Z entry. Click the PDF index or follow the printed page numbers.
+- 📚 **Choose what to include** — Mix concept notes, worked questions, vocabulary, annotated slides, sample English answers, formula sheets, drawing guides and cases.
+- 🗂️ **Bring sources together** — Group slides, tutorials, quizzes, assignments, past papers and other materials by topic. Keep the original question numbers and sources when removing duplicates.
 - 🎨 **Keep questions and answers together** — Three columns on landscape A4 adjust type size independently. Cards move as a unit. Extra-long questions can continue by subpart.
-- 📖 **Update notes without reprinting everything** — Rebuild the index while keeping existing IDs, or make a separate insert for a printed booklet.
-- 🖨️ **Choose a print style** — Use aqua for screens and color printing or high-contrast monochrome for black-and-white printing. Switch editions from the same source.
+- 📖 **Easy updates at any time** — Rebuild the index while keeping existing IDs, or make a separate insert for a printed booklet.
+- 🖨️ **Choose a print style** — Use aqua for screens and color printing. For black-and-white printers, the high-contrast edition keeps light headings from fading into the page.
 
 ## Sample pages
 
@@ -20,6 +20,10 @@ I adapted these six questions from my CS5187 *Vision and Image* revision notes. 
 [Aqua PDF](docs/vision-color.pdf) · [Monochrome PDF](docs/vision-mono.pdf) · [Editable source](docs/vision.typ) · [Layout template](skills/openbook-3col-aqua/assets/sheet.typ)
 
 Try the index in the 26-page FIFO / LRU practice booklet ([aqua](docs/fifo-lru-color.pdf) · [monochrome](docs/fifo-lru-mono.pdf)). Click `C1` to jump to the right column of page 3. Then compare `Q-01` and `Q-02` on page 4 to see why adding a frame can increase FIFO page faults.
+
+**Four full-page examples** use the same fictional email dataset to demonstrate sample answers, formulas, diagram drawing and case analysis. Use any page on its own.
+
+[Aqua PDF](docs/guides-color.pdf) · [Monochrome PDF](docs/guides-mono.pdf) · [Editable source](skills/openbook-3col-aqua/assets/guides.typ)
 
 ## Quick start
 
@@ -37,7 +41,9 @@ To generate PDFs, install the [Typst CLI](https://github.com/typst/typst/release
 
 ### 2. Give your assistant the course materials
 
-Open your course folder in your assistant and include any course links it can access. The assistant inventories the slides, tutorials, quizzes, assignments and past papers before grouping them by topic.
+Open your course folder and give the assistant your school and course code. For a whole course, an assistant with web access also searches public university pages, instructor sites and GitHub. Say “Use local files only” to skip that search.
+
+[Source notes](skills/openbook-3col-aqua/references/sources.md) distinguish the original question from the solution. For example, `T02 Q3(b)` identifies Tutorial 2, question 3(b). A proposed solution based on Lecture 3, slide 12 is labelled separately.
 
 > Use openbook-3col-aqua to organize Lecture 3 and Tutorial 2. My exam allows multiple printed pages and requires answers in English. Combine a concept guide and worked questions in one indexed booklet. Keep slide references, question numbers and subparts. Use Chinese for keywords and common pitfalls. Answer each part in English. Label any solution you write without an official answer as “proposed solution.” I print in black and white. Generate only the monochrome PDF and list questions with missing source material.
 
